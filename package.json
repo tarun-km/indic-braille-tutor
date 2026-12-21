@@ -1,0 +1,12 @@
+{
+  "name": "akshar-braille-tutor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "First slice of the Akshar Braille Tutor: Hindi Bharati braille practice with a six-dot keyboard.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "start": "python -m http.server 8080 --bind 127.0.0.1"
+  },
+  "license": "MIT"
+}

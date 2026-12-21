@@ -117,3 +117,10 @@ This project is at the research and design stage. The problem statements were re
 ## Licence
 
 [MIT](LICENSE). Free for everyone, forever.
+
+## First slice (running now)
+
+- `npm test`: unit tests for the practice logic (`src/core.js`) and lesson data (`src/lessons.js`).
+- `npm start`, then open http://127.0.0.1:8080: practice Hindi vowels and the first ten consonants with the six-dot keys (F D S J K L) or on-screen buttons. Enter checks, H hears the letter, N gives the next letter.
+- Lesson cells come from Bharti Braille 2.1 (NIEPVD, Jan 2026), but they are not expert-reviewed yet. Not for learner use until they are.
+- Not in this slice yet: Tamil and other languages, Android app, offline service worker, daily reminders, printable sheets.
