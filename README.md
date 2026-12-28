@@ -6,6 +6,58 @@ Part of the **[Open-Source Arena](https://github.com/tarun-km/opensource-arena)*
 
 Status: **Build**: a real gap remains, and this project designs and builds the answer.
 
+## Run the MVP
+
+Needs [Node.js](https://nodejs.org) 18 or newer. Nothing else to install.
+
+```
+git clone -b mvp-v1 https://github.com/tarun-km/indic-braille-tutor.git
+cd indic-braille-tutor
+npm start
+```
+
+Open <http://127.0.0.1:8080>. For made-up demo progress, open <http://127.0.0.1:8080/?demo=1>. Run the tests with `npm test`. The full check in Chrome, which also retakes the screenshots, is described at the top of [scripts/browser-check.mjs](scripts/browser-check.mjs).
+
+| Welcome | Today | Lessons |
+|---|---|---|
+| ![Welcome screen: app language, braille to learn, and who speaks](docs/screenshots/01-welcome.png) | ![Today screen: start practice button, streak and letters known](docs/screenshots/02-home.png) | ![List of lessons with their letters](docs/screenshots/03-lessons.png) |
+| **Write** | **Feedback** | **Read** |
+| ![Six-dot pad with dots 1 and 3 pressed](docs/screenshots/04-practice-write.png) | ![Feedback naming the missing and extra dots](docs/screenshots/05-practice-feedback.png) | ![Four letters to choose from for dots 4 and 6](docs/screenshots/06-practice-read.png) |
+| **Finish** | **Paper sheets** | **Settings** |
+| ![Score and letters to practise again](docs/screenshots/07-finish.png) | ![Sheet options and print preview](docs/screenshots/08-sheets.png) | ![Settings for voice, input, text size and colours](docs/screenshots/09-settings.png) |
+
+Also: [Tamil, dark colours, largest text](docs/screenshots/10-home-tamil-dark-large.png).
+
+### What works
+
+- Hindi course (16 lessons) and Tamil course (12 lessons), after a first lesson on the six dots
+- Daily session with writing, reading and spaced review; mistakes come back a few steps later
+- Dots by tapping, by pressing together, or with the keys F D S J K L
+- Printable sheets, mirrored sheets for raising dots by hand, and embosser files (BRF)
+- App text in English, Hindi and Tamil; large text; dark colours; offline after the first visit
+- Progress stays on the device
+
+### What is mock or draft
+
+- Demo progress is made up, and marked with a banner
+- Hindi and Tamil app text is a machine-assisted **DRAFT**, to be checked by native speakers
+- Lesson order, word lists and word meanings are a **DRAFT**, to be checked by a braille teacher. The cells follow Bharti Braille 2.1 and are compared with Liblouis in the tests
+
+### What is not tested
+
+- **No blind person or braille teacher has used this yet**
+- TalkBack and other screen readers, real phones, real embossers, and dots raised by hand
+- Hindi and Tamil speech: it uses the voices on your device, and our test computer had none
+
+### Known limits and what is not built
+
+- With TalkBack on, tap the dots one at a time. Pressing them together needs TalkBack off, because it takes over touch. A native Android app is the way to fix this
+- Reading practice uses spoken dots, not touch. Use the paper sheets for touch
+- To install or use it offline on a phone, the app must be served over HTTPS. It is not hosted anywhere yet
+- Not built: Android app, four more languages, numbers and punctuation, braille displays, backup, cane skills
+
+More: [the problem](docs/mvp/01-problem.md), [what exists](docs/mvp/02-landscape.md), [our solution](docs/mvp/03-solution.md).
+
 ## At a glance
 
 | Metric | Value |
@@ -117,10 +169,3 @@ This project is at the research and design stage. The problem statements were re
 ## Licence
 
 [MIT](LICENSE). Free for everyone, forever.
-
-## First slice (running now)
-
-- `npm test`: unit tests for the practice logic (`src/core.js`) and lesson data (`src/lessons.js`).
-- `npm start`, then open http://127.0.0.1:8080: practice Hindi vowels and the first ten consonants with the six-dot keys (F D S J K L) or on-screen buttons. Enter checks, H hears the letter, N gives the next letter.
-- Lesson cells come from Bharti Braille 2.1 (NIEPVD, Jan 2026), but they are not expert-reviewed yet. Not for learner use until they are.
-- Not in this slice yet: Tamil and other languages, Android app, offline service worker, daily reminders, printable sheets.
