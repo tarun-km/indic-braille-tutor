@@ -1,0 +1,9 @@
+{
+  "name": "Akshar Braille Tutor",
+  "short_name": "Akshar Braille",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f1f1ea",
+  "theme_color": "#101613",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

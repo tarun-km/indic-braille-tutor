@@ -1,12 +1,13 @@
 {
   "name": "akshar-braille-tutor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "First slice of the Akshar Braille Tutor: Hindi Bharati braille practice with a six-dot keyboard.",
+  "description": "Learn Hindi and Tamil braille by ear, ten minutes a day.",
   "type": "module",
+  "engines": { "node": ">=18" },
   "scripts": {
-    "test": "node --test test/",
-    "start": "python -m http.server 8080 --bind 127.0.0.1"
+    "start": "node scripts/serve.mjs",
+    "test": "node --test test/"
   },
   "license": "MIT"
 }
